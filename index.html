@@ -3,95 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Melissa Homemade - Website & Admin</title>
+    <title>Melissa Homemade - Admin Panel</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <style>
-        :root { --primary: #FF7043; --dark: #E64A19; --bg: #FAFAFA; }
+        :root { --primary: #FF7043; --danger: #ff4757; --warning: #ffa502; --bg: #FAFAFA; }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
         body { background: var(--bg); color: #333; }
 
         nav { background: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
-        .logo { font-weight: 700; color: var(--primary); font-size: 1.2rem; }
-        .btn-admin-gate { color: #eee; cursor: pointer; font-size: 0.8rem; text-decoration: none; }
+        .logo { font-weight: 700; color: var(--primary); }
+        .btn-admin { background: transparent; border: none; color: #ddd; cursor: pointer; font-size: 0.8rem; }
 
-        .hero { height: 40vh; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1543339308-43e59d6b73a6?q=80&w=1000') center/cover; display: flex; align-items: center; justify-content: center; text-align: center; color: white; }
-        
         .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
         .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
         
-        /* --- PERBAIKAN GAMBAR DISINI --- */
-        .card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s; }
-        .card-img-box { 
-            width: 100%; 
-            height: 250px; /* Tinggi kotak tetap */
-            background: #ffffff; /* Background putih jika foto tidak penuh */
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-        .card img { 
-            width: 100%; 
-            height: 100%; 
-            object-fit: contain; /* INI KUNCINYA: Foto tidak akan terpotong */
-            padding: 10px; /* Memberi sedikit ruang agar tidak mepet ke pinggir */
-        }
-        
-        .card-body { padding: 20px; border-top: 1px solid #f0f0f0; }
-        .price { color: var(--primary); font-weight: 700; font-size: 1.2rem; display: block; margin-bottom: 15px; }
-        .btn-wa { display: block; text-align: center; background: var(--primary); color: white; padding: 10px; border-radius: 12px; text-decoration: none; font-weight: 600; }
+        /* Kartu Produk */
+        .card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); position: relative; }
+        .card-img-box { width: 100%; height: 230px; display: flex; align-items: center; justify-content: center; background: #fff; }
+        .card img { width: 100%; height: 100%; object-fit: contain; padding: 10px; }
+        .card-body { padding: 20px; }
+        .price { color: var(--primary); font-weight: 700; font-size: 1.1rem; display: block; margin-bottom: 10px; }
+        .btn-wa { display: block; text-align: center; background: var(--primary); color: white; padding: 10px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
 
-        #adminSection, #loginForm { display: none; padding: 30px; max-width: 500px; margin: 20px auto; background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        /* Dashboard Admin */
+        #adminSection, #loginForm { display: none; padding: 30px; max-width: 600px; margin: 30px auto; background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
         .form-group { margin-bottom: 15px; }
-        label { font-size: 0.9rem; font-weight: 600; }
+        label { font-size: 0.8rem; font-weight: 600; color: #666; }
         input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; margin-top: 5px; }
-        .btn-action { width: 100%; padding: 12px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; margin-top: 10px; }
-        .btn-save { background: var(--primary); color: white; }
-        .btn-update { background: #2ed573; color: white; display: none; }
-        .btn-cancel { background: #747d8c; color: white; display: none; margin-top: 5px; }
-        .btn-login { background: #333; color: white; }
-        .btn-logout { background: #ff4757; color: white; margin-top: 20px; }
+        .btn-action { width: 100%; padding: 12px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; margin-top: 10px; color: white; }
         
-        .admin-controls { display: flex; gap: 5px; margin-top: 10px; }
-        .edit-btn { flex: 1; background: #ffa502; color: white; border: none; padding: 8px; border-radius: 8px; cursor: pointer; }
-        .delete-btn { flex: 1; background: #ff4757; color: white; border: none; padding: 8px; border-radius: 8px; cursor: pointer; }
+        /* List Tabel Admin */
+        .admin-table { margin-top: 30px; border-top: 2px solid #f0f0f0; padding-top: 20px; }
+        .product-row { display: flex; align-items: center; padding: 12px; border-bottom: 1px solid #eee; gap: 15px; }
+        .product-row img { width: 50px; height: 50px; border-radius: 8px; object-fit: cover; }
+        .product-info { flex: 1; }
+        .product-info h4 { font-size: 0.9rem; }
+        .product-btns { display: flex; gap: 8px; }
+        .btn-edit { background: var(--warning); padding: 6px 12px; border-radius: 6px; color: white; border: none; cursor: pointer; }
+        .btn-delete { background: var(--danger); padding: 6px 12px; border-radius: 6px; color: white; border: none; cursor: pointer; }
 
-        .wa-float { position: fixed; bottom: 20px; right: 20px; background: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); z-index: 100; }
+        .wa-float { position: fixed; bottom: 20px; right: 20px; background: #25d366; color: white; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; text-decoration: none; z-index: 100; }
     </style>
 </head>
 <body>
 
     <nav>
         <div class="logo">MELISSA HOMEMADE</div>
-        <div class="btn-admin-gate" onclick="showLogin()">Admin</div>
+        <button class="btn-admin" onclick="showLogin()">Admin Access</button>
     </nav>
 
     <div id="mainPage">
-        <section class="hero">
-            <div data-aos="fade-up">
-                <h1>Menu Homemade Melissa</h1>
-                <p>Enak, Praktis, Higienis</p>
-            </div>
-        </section>
-
         <div class="container">
-            <h2 style="text-align:center; margin-bottom:30px;">Daftar Menu</h2>
+            <h2 style="text-align:center; margin-bottom:30px;">Menu Kami</h2>
             <div class="menu-grid" id="menuDisplay"></div>
         </div>
     </div>
 
     <div id="loginForm">
-        <h2 style="text-align:center; margin-bottom:20px;">Login Admin</h2>
-        <input type="text" id="userIn" placeholder="Username" style="margin-bottom:10px;">
+        <h3 style="text-align:center; margin-bottom:20px;">Login Admin</h3>
+        <input type="text" id="userIn" placeholder="Username">
         <input type="password" id="passIn" placeholder="Password">
-        <button class="btn-action btn-login" onclick="checkLogin()">Masuk</button>
-        <button class="btn-action" onclick="backToHome()">Batal</button>
+        <button class="btn-action" style="background:#333;" onclick="checkLogin()">Masuk</button>
+        <button class="btn-action" style="background:#777;" onclick="backToHome()">Batal</button>
     </div>
 
     <div id="adminSection">
-        <h2 id="adminTitle" style="text-align:center;">Tambah Produk</h2>
+        <h3 id="adminTitle">Tambah Produk Baru</h3>
         <input type="hidden" id="editIndex">
         
         <div class="form-group">
@@ -100,54 +78,66 @@
         </div>
         <div class="form-group">
             <label>Harga</label>
-            <input type="text" id="prodPrice">
+            <input type="text" id="prodPrice" placeholder="Contoh: 25.000">
         </div>
         <div class="form-group">
-            <label id="imgLabel">Foto Produk</label>
+            <label>Foto Produk</label>
             <input type="file" id="prodImg" accept="image/*">
-            <small id="imgNote" style="display:none; color:orange;">*Kosongkan jika tidak ingin ganti foto</small>
         </div>
 
-        <button id="btnSave" class="btn-action btn-save" onclick="saveProduct()">Upload ke Web</button>
-        <button id="btnUpdate" class="btn-action btn-update" onclick="updateProduct()">Simpan Perubahan</button>
-        <button id="btnCancel" class="btn-action btn-cancel" onclick="cancelEdit()">Batal Edit</button>
+        <button id="btnSave" class="btn-action" style="background:var(--primary);" onclick="saveProduct()">Simpan Produk</button>
+        <button id="btnUpdate" class="btn-action" style="background:var(--warning); display:none;" onclick="updateProduct()">Simpan Perubahan</button>
+        <button id="btnCancel" class="btn-action" style="background:#777; display:none;" onclick="cancelEdit()">Batal Edit</button>
         
-        <button class="btn-action btn-logout" onclick="logout()">Keluar</button>
+        <div class="admin-table">
+            <h4 style="margin-bottom:15px;">Daftar Produk Terpasang</h4>
+            <div id="adminList"></div>
+        </div>
+
+        <button class="btn-action" style="background:var(--danger); margin-top:30px;" onclick="logout()">Keluar Dashboard</button>
     </div>
 
-    <a href="https://wa.me/6282221634123" class="wa-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://wa.me/6282221634123" class="wa-float"><i class="fab fa-whatsapp"></i></a>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        AOS.init();
         let products = JSON.parse(localStorage.getItem('melissaData')) || [];
         
         function displayMenu() {
             const menuDisplay = document.getElementById('menuDisplay');
+            const adminList = document.getElementById('adminList');
+            
             menuDisplay.innerHTML = '';
+            adminList.innerHTML = '';
+
             products.forEach((p, index) => {
-                const isAdmin = document.getElementById('adminSection').style.display === 'block';
+                // Tampilan untuk PEMBELI (Tanpa Tombol Edit/Hapus)
                 menuDisplay.innerHTML += `
-                    <div class="card" data-aos="fade-up">
-                        <div class="card-img-box">
-                            <img src="${p.img}" alt="produk">
-                        </div>
+                    <div class="card">
+                        <div class="card-img-box"><img src="${p.img}"></div>
                         <div class="card-body">
                             <h3>${p.name}</h3>
                             <span class="price">Rp ${p.price}</span>
-                            <a href="https://wa.me/6282221634123?text=Halo%20Melissa,%20saya%20mau%20order%20${p.name}" class="btn-wa">Order via WA</a>
-                            ${isAdmin ? `
-                                <div class="admin-controls">
-                                    <button class="edit-btn" onclick="startEdit(${index})"><i class="fas fa-edit"></i> Edit</button>
-                                    <button class="delete-btn" onclick="deleteProd(${index})"><i class="fas fa-trash"></i> Hapus</button>
-                                </div>
-                            ` : ''}
+                            <a href="https://wa.me/6282221634123?text=Halo%20Melissa,%20saya%20mau%20order%20${p.name}" class="btn-wa">Pesan via WA</a>
+                        </div>
+                    </div>`;
+
+                // Tampilan untuk ADMIN (Ada Tombol Edit/Hapus)
+                adminList.innerHTML += `
+                    <div class="product-row">
+                        <img src="${p.img}">
+                        <div class="product-info">
+                            <h4>${p.name}</h4>
+                            <small>Rp ${p.price}</small>
+                        </div>
+                        <div class="product-btns">
+                            <button class="btn-edit" onclick="startEdit(${index})"><i class="fas fa-edit"></i></button>
+                            <button class="btn-delete" onclick="deleteProd(${index})"><i class="fas fa-trash"></i></button>
                         </div>
                     </div>`;
             });
         }
 
-        // --- Fungsi Admin sama seperti sebelumnya ---
+        // FUNGSI ADMIN
         function showLogin() {
             document.getElementById('mainPage').style.display = 'none';
             document.getElementById('loginForm').style.display = 'block';
@@ -158,14 +148,15 @@
                 document.getElementById('loginForm').style.display = 'none';
                 document.getElementById('adminSection').style.display = 'block';
                 displayMenu();
-            } else { alert("Salah!"); }
+            } else { alert("User/Pass Salah!"); }
         }
 
         function saveProduct() {
             const name = document.getElementById('prodName').value;
             const price = document.getElementById('prodPrice').value;
             const file = document.getElementById('prodImg').files[0];
-            if(!name || !price || !file) return alert("Lengkapi data!");
+            
+            if(!name || !price || !file) return alert("Lengkapi semua!");
 
             const reader = new FileReader();
             reader.onload = function(e) {
@@ -173,8 +164,17 @@
                 localStorage.setItem('melissaData', JSON.stringify(products));
                 resetForm();
                 displayMenu();
+                alert("Produk Berhasil Ditambah!");
             };
             reader.readAsDataURL(file);
+        }
+
+        function deleteProd(index) {
+            if(confirm("Yakin hapus menu: " + products[index].name + "?")) {
+                products.splice(index, 1);
+                localStorage.setItem('melissaData', JSON.stringify(products));
+                displayMenu();
+            }
         }
 
         function startEdit(index) {
@@ -186,13 +186,13 @@
             document.getElementById('btnSave').style.display = "none";
             document.getElementById('btnUpdate').style.display = "block";
             document.getElementById('btnCancel').style.display = "block";
-            document.getElementById('imgNote').style.display = "block";
             window.scrollTo(0,0);
         }
 
         function updateProduct() {
             const index = document.getElementById('editIndex').value;
             const file = document.getElementById('prodImg').files[0];
+            
             products[index].name = document.getElementById('prodName').value;
             products[index].price = document.getElementById('prodPrice').value;
 
@@ -203,37 +203,30 @@
                     finishUpdate();
                 };
                 reader.readAsDataURL(file);
-            } else { finishUpdate(); }
+            } else {
+                finishUpdate();
+            }
         }
 
         function finishUpdate() {
             localStorage.setItem('melissaData', JSON.stringify(products));
-            alert("Berhasil diubah!");
+            alert("Data Berhasil Diperbarui!");
             cancelEdit();
             displayMenu();
         }
 
         function cancelEdit() {
             resetForm();
-            document.getElementById('adminTitle').innerText = "Tambah Produk";
+            document.getElementById('adminTitle').innerText = "Tambah Produk Baru";
             document.getElementById('btnSave').style.display = "block";
             document.getElementById('btnUpdate').style.display = "none";
             document.getElementById('btnCancel').style.display = "none";
-            document.getElementById('imgNote').style.display = "none";
         }
 
         function resetForm() {
             document.getElementById('prodName').value = '';
             document.getElementById('prodPrice').value = '';
             document.getElementById('prodImg').value = '';
-        }
-
-        function deleteProd(index) {
-            if(confirm("Hapus?")) {
-                products.splice(index, 1);
-                localStorage.setItem('melissaData', JSON.stringify(products));
-                displayMenu();
-            }
         }
 
         function backToHome() { location.reload(); }
