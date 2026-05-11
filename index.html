@@ -12,35 +12,53 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
         body { background: var(--bg); color: #333; }
 
-        /* --- Navigasi --- */
         nav { background: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
         .logo { font-weight: 700; color: var(--primary); font-size: 1.2rem; }
-        .btn-admin-gate { color: #ccc; cursor: pointer; font-size: 0.8rem; text-decoration: none; }
+        .btn-admin-gate { color: #eee; cursor: pointer; font-size: 0.8rem; text-decoration: none; }
 
-        /* --- Hero --- */
-        .hero { height: 50vh; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1543339308-43e59d6b73a6?q=80&w=1000') center/cover; display: flex; align-items: center; justify-content: center; text-align: center; color: white; }
+        .hero { height: 40vh; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1543339308-43e59d6b73a6?q=80&w=1000') center/cover; display: flex; align-items: center; justify-content: center; text-align: center; color: white; }
         
-        /* --- Menu Grid --- */
         .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
         .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        
+        /* --- PERBAIKAN GAMBAR DISINI --- */
         .card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s; }
-        .card:hover { transform: translateY(-10px); }
-        .card img { width: 100%; height: 220px; object-fit: cover; }
-        .card-body { padding: 20px; }
+        .card-img-box { 
+            width: 100%; 
+            height: 250px; /* Tinggi kotak tetap */
+            background: #ffffff; /* Background putih jika foto tidak penuh */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .card img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: contain; /* INI KUNCINYA: Foto tidak akan terpotong */
+            padding: 10px; /* Memberi sedikit ruang agar tidak mepet ke pinggir */
+        }
+        
+        .card-body { padding: 20px; border-top: 1px solid #f0f0f0; }
         .price { color: var(--primary); font-weight: 700; font-size: 1.2rem; display: block; margin-bottom: 15px; }
         .btn-wa { display: block; text-align: center; background: var(--primary); color: white; padding: 10px; border-radius: 12px; text-decoration: none; font-weight: 600; }
 
-        /* --- Admin Login & Panel --- */
-        #adminSection, #loginForm { display: none; padding: 40px 20px; max-width: 500px; margin: auto; background: white; border-radius: 20px; margin-top: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        #adminSection, #loginForm { display: none; padding: 30px; max-width: 500px; margin: 20px auto; background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
         .form-group { margin-bottom: 15px; }
+        label { font-size: 0.9rem; font-weight: 600; }
         input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; margin-top: 5px; }
         .btn-action { width: 100%; padding: 12px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; margin-top: 10px; }
         .btn-save { background: var(--primary); color: white; }
+        .btn-update { background: #2ed573; color: white; display: none; }
+        .btn-cancel { background: #747d8c; color: white; display: none; margin-top: 5px; }
         .btn-login { background: #333; color: white; }
         .btn-logout { background: #ff4757; color: white; margin-top: 20px; }
-        .delete-btn { background: #ff4757; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; margin-top: 10px; }
+        
+        .admin-controls { display: flex; gap: 5px; margin-top: 10px; }
+        .edit-btn { flex: 1; background: #ffa502; color: white; border: none; padding: 8px; border-radius: 8px; cursor: pointer; }
+        .delete-btn { flex: 1; background: #ff4757; color: white; border: none; padding: 8px; border-radius: 8px; cursor: pointer; }
 
-        .wa-float { position: fixed; bottom: 20px; right: 20px; background: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .wa-float { position: fixed; bottom: 20px; right: 20px; background: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); z-index: 100; }
     </style>
 </head>
 <body>
@@ -60,40 +78,40 @@
 
         <div class="container">
             <h2 style="text-align:center; margin-bottom:30px;">Daftar Menu</h2>
-            <div class="menu-grid" id="menuDisplay">
-                </div>
+            <div class="menu-grid" id="menuDisplay"></div>
         </div>
     </div>
 
     <div id="loginForm">
         <h2 style="text-align:center; margin-bottom:20px;">Login Admin</h2>
-        <div class="form-group">
-            <input type="text" id="userIn" placeholder="Username">
-        </div>
-        <div class="form-group">
-            <input type="password" id="passIn" placeholder="Password">
-        </div>
+        <input type="text" id="userIn" placeholder="Username" style="margin-bottom:10px;">
+        <input type="password" id="passIn" placeholder="Password">
         <button class="btn-action btn-login" onclick="checkLogin()">Masuk</button>
         <button class="btn-action" onclick="backToHome()">Batal</button>
     </div>
 
     <div id="adminSection">
-        <h2 style="text-align:center;">Dashboard Admin</h2>
-        <p style="text-align:center; font-size:0.8rem; margin-bottom:20px;">Halo Melissa, selamat bekerja!</p>
+        <h2 id="adminTitle" style="text-align:center;">Tambah Produk</h2>
+        <input type="hidden" id="editIndex">
         
         <div class="form-group">
             <label>Nama Produk</label>
             <input type="text" id="prodName">
         </div>
         <div class="form-group">
-            <label>Harga (contoh: 90.000)</label>
+            <label>Harga</label>
             <input type="text" id="prodPrice">
         </div>
         <div class="form-group">
-            <label>Foto Produk</label>
+            <label id="imgLabel">Foto Produk</label>
             <input type="file" id="prodImg" accept="image/*">
+            <small id="imgNote" style="display:none; color:orange;">*Kosongkan jika tidak ingin ganti foto</small>
         </div>
-        <button class="btn-action btn-save" onclick="saveProduct()">Upload ke Web</button>
+
+        <button id="btnSave" class="btn-action btn-save" onclick="saveProduct()">Upload ke Web</button>
+        <button id="btnUpdate" class="btn-action btn-update" onclick="updateProduct()">Simpan Perubahan</button>
+        <button id="btnCancel" class="btn-action btn-cancel" onclick="cancelEdit()">Batal Edit</button>
+        
         <button class="btn-action btn-logout" onclick="logout()">Keluar</button>
     </div>
 
@@ -102,87 +120,124 @@
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         AOS.init();
-
         let products = JSON.parse(localStorage.getItem('melissaData')) || [];
-        const mainPage = document.getElementById('mainPage');
-        const loginForm = document.getElementById('loginForm');
-        const adminSection = document.getElementById('adminSection');
-        const menuDisplay = document.getElementById('menuDisplay');
-
+        
         function displayMenu() {
+            const menuDisplay = document.getElementById('menuDisplay');
             menuDisplay.innerHTML = '';
             products.forEach((p, index) => {
+                const isAdmin = document.getElementById('adminSection').style.display === 'block';
                 menuDisplay.innerHTML += `
                     <div class="card" data-aos="fade-up">
-                        <img src="${p.img}" alt="produk">
+                        <div class="card-img-box">
+                            <img src="${p.img}" alt="produk">
+                        </div>
                         <div class="card-body">
                             <h3>${p.name}</h3>
                             <span class="price">Rp ${p.price}</span>
                             <a href="https://wa.me/6282221634123?text=Halo%20Melissa,%20saya%20mau%20order%20${p.name}" class="btn-wa">Order via WA</a>
-                            ${adminSection.style.display === 'block' ? `<button class="delete-btn" onclick="deleteProd(${index})">Hapus Menu</button>` : ''}
+                            ${isAdmin ? `
+                                <div class="admin-controls">
+                                    <button class="edit-btn" onclick="startEdit(${index})"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="delete-btn" onclick="deleteProd(${index})"><i class="fas fa-trash"></i> Hapus</button>
+                                </div>
+                            ` : ''}
                         </div>
-                    </div>
-                `;
+                    </div>`;
             });
         }
 
+        // --- Fungsi Admin sama seperti sebelumnya ---
         function showLogin() {
-            mainPage.style.display = 'none';
-            loginForm.style.display = 'block';
-            adminSection.style.display = 'none';
-        }
-
-        function backToHome() {
-            mainPage.style.display = 'block';
-            loginForm.style.display = 'none';
-            adminSection.style.display = 'none';
-            displayMenu();
+            document.getElementById('mainPage').style.display = 'none';
+            document.getElementById('loginForm').style.display = 'block';
         }
 
         function checkLogin() {
-            const u = document.getElementById('userIn').value;
-            const p = document.getElementById('passIn').value;
-            // Login sesuai permintaan: melissa / melissa123
-            if(u === 'melissa' && p === 'melissa123') {
-                loginForm.style.display = 'none';
-                adminSection.style.display = 'block';
+            if(document.getElementById('userIn').value === 'melissa' && document.getElementById('passIn').value === 'melissa123') {
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('adminSection').style.display = 'block';
                 displayMenu();
-            } else {
-                alert("Username atau Password salah!");
-            }
+            } else { alert("Salah!"); }
         }
 
         function saveProduct() {
             const name = document.getElementById('prodName').value;
             const price = document.getElementById('prodPrice').value;
-            const imgFile = document.getElementById('prodImg').files[0];
-
-            if(!name || !price || !imgFile) return alert("Lengkapi semua data!");
+            const file = document.getElementById('prodImg').files[0];
+            if(!name || !price || !file) return alert("Lengkapi data!");
 
             const reader = new FileReader();
             reader.onload = function(e) {
                 products.push({ name, price, img: e.target.result });
                 localStorage.setItem('melissaData', JSON.stringify(products));
-                alert("Produk berhasil ditambah!");
-                document.getElementById('prodName').value = '';
-                document.getElementById('prodPrice').value = '';
-                document.getElementById('prodImg').value = '';
+                resetForm();
                 displayMenu();
-            }
-            reader.readAsDataURL(imgFile);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function startEdit(index) {
+            const p = products[index];
+            document.getElementById('editIndex').value = index;
+            document.getElementById('prodName').value = p.name;
+            document.getElementById('prodPrice').value = p.price;
+            document.getElementById('adminTitle').innerText = "Edit Produk";
+            document.getElementById('btnSave').style.display = "none";
+            document.getElementById('btnUpdate').style.display = "block";
+            document.getElementById('btnCancel').style.display = "block";
+            document.getElementById('imgNote').style.display = "block";
+            window.scrollTo(0,0);
+        }
+
+        function updateProduct() {
+            const index = document.getElementById('editIndex').value;
+            const file = document.getElementById('prodImg').files[0];
+            products[index].name = document.getElementById('prodName').value;
+            products[index].price = document.getElementById('prodPrice').value;
+
+            if(file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    products[index].img = e.target.result;
+                    finishUpdate();
+                };
+                reader.readAsDataURL(file);
+            } else { finishUpdate(); }
+        }
+
+        function finishUpdate() {
+            localStorage.setItem('melissaData', JSON.stringify(products));
+            alert("Berhasil diubah!");
+            cancelEdit();
+            displayMenu();
+        }
+
+        function cancelEdit() {
+            resetForm();
+            document.getElementById('adminTitle').innerText = "Tambah Produk";
+            document.getElementById('btnSave').style.display = "block";
+            document.getElementById('btnUpdate').style.display = "none";
+            document.getElementById('btnCancel').style.display = "none";
+            document.getElementById('imgNote').style.display = "none";
+        }
+
+        function resetForm() {
+            document.getElementById('prodName').value = '';
+            document.getElementById('prodPrice').value = '';
+            document.getElementById('prodImg').value = '';
         }
 
         function deleteProd(index) {
-            if(confirm("Hapus produk ini?")) {
+            if(confirm("Hapus?")) {
                 products.splice(index, 1);
                 localStorage.setItem('melissaData', JSON.stringify(products));
                 displayMenu();
             }
         }
 
-        function logout() {
-            location.reload();
-        }
+        function backToHome() { location.reload(); }
+        function logout() { location.reload(); }
 
         displayMenu();
     </script>
